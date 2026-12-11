@@ -1,0 +1,43 @@
+name: Release
+
+# Cada commit en main genera un release con el addon listo para descomprimir en Interface/AddOns.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Probar la lógica
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+          lua5.1 tests/run.lua
+
+      - name: Armar el zip
+        id: pack
+        run: |
+          version=$(grep -m1 '^## Version:' TrashTacticsForever.toc | sed 's/## Version: *//' | tr -d '\r')
+          tag="v${version}-build.${GITHUB_RUN_NUMBER}"
+          mkdir -p dist/TrashTacticsForever
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'tests' --exclude 'dist' ./ dist/TrashTacticsForever/
+          (cd dist && zip -qr "TrashTacticsForever-${tag}.zip" TrashTacticsForever)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "zip=dist/TrashTacticsForever-${tag}.zip" >> "$GITHUB_OUTPUT"
+
+      - name: Publicar el release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.pack.outputs.tag }}" "${{ steps.pack.outputs.zip }}" \
+            --target "$GITHUB_SHA" \
+            --title "Trash Tactics Forever ${{ steps.pack.outputs.tag }}" \
+            --notes "Commit: ${GITHUB_SHA::7} - $(git log -1 --pretty=%s)
+
+          Descomprime el zip dentro de la carpeta \`Interface/AddOns\` de tu instalación de WoW Forever. Debe quedar la carpeta \`TrashTacticsForever\` con el archivo .toc adentro."
