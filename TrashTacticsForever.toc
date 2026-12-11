@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: Trash Tactics Forever
+## Notes: Tácticas de trash por mazmorra, loot que te sirve y rango de aggro antes del pull.
+## Author: Maty-Espinoza
+## Version: 0.1.0
+## SavedVariables: TrashTacticsForeverDB
+## OptionalDeps: Pawn, AtlasLootClassic, AtlasLoot
+
+Core.lua
+Profile.lua
+Scoring.lua
+Loot.lua
+Data\RagefireChasm.lua
+Aggro.lua
+UI\MainFrame.lua
