@@ -40,4 +40,4 @@ jobs:
             --title "Trash Tactics Forever ${{ steps.pack.outputs.tag }}" \
             --notes "Commit: ${GITHUB_SHA::7} - $(git log -1 --pretty=%s)
 
-          Descomprime el zip dentro de \`World of Warcraft/_classic_forever_/Interface/AddOns/\` (o la carpeta AddOns de tu instalación de Forever). Debe quedar la carpeta \`TrashTacticsForever\` con el archivo .toc adentro."
+          Descomprime el zip dentro de la carpeta \`Interface/AddOns\` de tu instalación de WoW Forever. Debe quedar la carpeta \`TrashTacticsForever\` con el archivo .toc adentro."
