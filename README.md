@@ -11,6 +11,11 @@ Addon para **WoW Forever** (cliente 1.60.1, `Interface: 16001`) pensado para tan
 
 Primera mazmorra: **Sima Ígnea (Ragefire Chasm)**.
 
+## Instalación
+
+Descarga el zip del [último release](https://github.com/Maty-Espinoza/TrashTacticsForever/releases/latest) y descomprímelo en la carpeta `Interface/AddOns` de tu instalación de WoW Forever. Debe quedar `Interface/AddOns/TrashTacticsForever/TrashTacticsForever.toc`.
+Cada commit en `main` publica un release nuevo de forma automática.
+
 ## Uso
 
 - `/ttf` abre la ventana.
